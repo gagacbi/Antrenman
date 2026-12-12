@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 Günlük %95 Makine & Kablo + Kol Odaklı Program</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            gym: {
+              bg: '#090d16',
+              card: '#111827',
+              cardHover: '#162033',
+              border: '#1f2937',
+              accent: '#10b981',
+              accentDark: '#059669',
+              amber: '#f59e0b',
+              blue: '#3b82f6'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f3f4f6;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: contain;
+    }
+    /* Custom scrollbar for sleek dark look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f2937;
+      border-radius: 9999px;
+    }
+    /* Remove number input spinners */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    .safe-pb {
+      padding-bottom: calc(6.5rem + env(safe-area-inset-bottom));
+    }
+    .sticky-bottom-safe {
+      padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.06); opacity: 0; }
+      100% { transform: scale(1.06); opacity: 0; }
+    }
+    .timer-active-pulse::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 0.85rem;
+      border: 2px solid #10b981;
+      animation: pulse-ring 1.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- TOP STICKY HEADER -->
+  <header class="sticky top-0 z-30 bg-[#090d16]/95 backdrop-blur-md border-b border-gray-800 shadow-lg">
+    <div class="max-w-2xl mx-auto px-4 pt-3 pb-2.5">
+      <!-- Title & Info Modal Trigger -->
+      <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M3 10v4"/><path d="M21 10v4"/><path d="M6.5 4v16"/><path d="M17.5 4v16"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight">
+              %95 Makine & Kablo + Kol Odaklı Program
+            </h1>
+            <p class="text-[11px] text-gray-400 font-medium flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span>Tamamlanan: <strong id="totalWorkoutsBadge" class="text-emerald-400">0</strong></span>
+              <span>•</span>
+              <span class="text-amber-300 font-semibold">Haftalık Kol: 9 Set Biceps + 9 Set Triceps</span>
+            </p>
+          </div>
+        </div>
+
+        <button onclick="openGuideModal()" class="px-3 py-2 rounded-xl bg-gray-800/90 hover:bg-gray-700 active:scale-95 border border-gray-700 text-xs font-semibold text-emerald-300 flex items-center gap-1.5 transition shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+          </svg>
+          <span class="hidden sm:inline">İlerleme & Beslenme</span>
+          <span class="sm:hidden">Rehber</span>
+        </button>
+      </div>
+
+      <!-- Day Selector Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 bg-gray-900/90 p-1 rounded-xl border border-gray-800 mb-2.5" role="tablist">
+        <button id="tab-day1" onclick="switchDay('day1')" class="day-tab py-2 px-2 rounded-lg text-xs font-bold transition-all text-center leading-snug">
+          <span class="block text-[10px] uppercase tracking-wider opacity-80">1. Gün</span>
+          <span class="block truncate">Ön Bacak & Göğüs</span>
+        </button>
+        <button id="tab-day2" onclick="switchDay('day2')" class="day-tab py-2 px-2 rounded-lg text-xs font-bold transition-all text-center leading-snug">
+          <span class="block text-[10px] uppercase tracking-wider opacity-80">2. Gün</span>
+          <span class="block truncate">Arka Bacak & Sırt</span>
+        </button>
+        <button id="tab-day3" onclick="switchDay('day3')" class="day-tab py-2 px-2 rounded-lg text-xs font-bold transition-all text-center leading-snug">
+          <span class="block text-[10px] uppercase tracking-wider opacity-80">3. Gün</span>
+          <span class="block truncate">Hack Squat & Omuz</span>
+        </button>
+      </div>
+
+      <!-- Live Session Progress & Workout Timer Bar -->
+      <div class="flex items-center justify-between gap-3 bg-gray-900/70 border border-gray-800/80 rounded-xl px-3 py-2">
+        <!-- Set Progress -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <span id="setProgressText" class="font-bold text-gray-200">0 / 18 Set Tamamlandı</span>
+            <span id="setPercentText" class="font-bold text-emerald-400">%0</span>
+          </div>
+          <div class="w-full h-2 bg-gray-800 rounded-full overflow-hidden">
+            <div id="setProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 60-Min Session Stopwatch / Countdown Toggle -->
+        <div class="flex items-center gap-1.5 pl-2 border-l border-gray-800 shrink-0">
+          <button onclick="toggleSessionTimerMode()" title="Sayım yönünü değiştir (Kronometre / 60 dk Geri Sayım)" class="text-left px-2 py-1 rounded-lg hover:bg-gray-800 transition">
+            <span id="sessionTimerLabel" class="block text-[9px] uppercase tracking-wider text-gray-400 font-semibold">Süre (60 dk)</span>
+            <span id="sessionTimerDisplay" class="font-mono text-sm font-extrabold text-amber-400">00:00</span>
+          </button>
+          <button id="sessionTimerBtn" onclick="toggleSessionTimer()" class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center active:scale-95 transition" title="Antrenman Süresini Başlat/Duraklat">
+            <svg id="sessionPlayIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <svg id="sessionPauseIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button onclick="resetSessionTimer()" class="w-8 h-8 rounded-lg bg-gray-800/80 border border-gray-700 text-gray-400 hover:text-white flex items-center justify-center active:scale-95 transition" title="Antrenman Süresini Sıfırla">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="max-w-2xl mx-auto px-4 pt-4 safe-pb space-y-4">
+
+    <!-- Day Focus Banner -->
+    <div id="dayBanner" class="rounded-2xl bg-gradient-to-br from-gray-900 to-gray-900/60 border border-gray-800 p-3.5 flex items-center justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-1.5 mb-1">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">
+            %95 MAKİNE & KABLO
+          </span>
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/25">
+            💪 KOL ÖNCELİĞİ (3 Biceps + 3 Triceps Seti)
+          </span>
+        </div>
+        <h2 id="dayFullTitle" class="text-base sm:text-lg font-extrabold text-white">1. Gün: Ön Bacak, Göğüs & Kollar</h2>
+        <p id="dayMuscleSummary" class="text-xs text-gray-400 mt-0.5">Birincil: Ön Bacak, Göğüs, Sırt • Kol Önceliği: Triceps & Biceps</p>
+      </div>
+    </div>
+
+    <!-- PRE-WORKOUT WARM-UP & COOLDOWN GUIDE ACCORDION -->
+    <section class="rounded-2xl bg-[#111827] border border-gray-800 overflow-hidden">
+      <button onclick="toggleAccordion('warmupBody', 'warmupChevron')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-gray-800/40 transition">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="text-sm font-bold text-white">Isınma & Soğuma Rehberi (10 dk)</h3>
+              <span id="warmupBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-gray-800 text-gray-300">0/4</span>
+            </div>
+            <p class="text-xs text-gray-400">Eklem hazırlığı, ısınma seti ve antrenman sonu kardiyo</p>
+          </div>
+        </div>
+        <svg id="warmupChevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-400 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+
+      <div id="warmupBody" class="hidden px-4 pb-4 pt-1 border-t border-gray-800/80 space-y-2.5">
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-gray-900/80 border border-gray-800 cursor-pointer active:scale-[0.99] transition">
+          <input type="checkbox" id="warm-0" onchange="toggleWarmup(0)" class="mt-0.5 w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0">
+          <div class="text-xs">
+            <span class="font-bold text-amber-300 block">1. Genel Nabız Isınması (4 dk)</span>
+            <span class="text-gray-300">Merdiven makinesi veya yürüyüş bandında orta tempoda nabzı yükselt.</span>
+          </div>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-gray-900/80 border border-gray-800 cursor-pointer active:scale-[0.99] transition">
+          <input type="checkbox" id="warm-1" onchange="toggleWarmup(1)" class="mt-0.5 w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0">
+          <div class="text-xs">
+            <span class="font-bold text-amber-300 block">2. Dinamik Eklem Mobilitesi (3 dk)</span>
+            <span class="text-gray-300">Omuz çevirme (10 ileri/geri), kalça dairesi (10 tekrar) ve vücut ağırlığıyla yarım squat (10 tekrar).</span>
+          </div>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-gray-900/80 border border-gray-800 cursor-pointer active:scale-[0.99] transition">
+          <input type="checkbox" id="warm-2" onchange="toggleWarmup(2)" class="mt-0.5 w-5 h-5 rounded-md accent-amber-500 cursor-pointer shrink-0">
+          <div class="text-xs">
+            <span class="font-bold text-amber-300 block">3. İlk Makine Isınma Seti (3 dk)</span>
+            <span class="text-gray-300">Günün 1. makinesinde ana ağırlığının yaklaşık %50'si ile 10 kontrollü tekrar yap.</span>
+          </div>
+        </label>
+        <label class="flex items-start gap-3 p-3 rounded-xl bg-gray-900/80 border border-blue-500/30 cursor-pointer active:scale-[0.99] transition">
+          <input type="checkbox" id="cool-0" onchange="toggleCooldown()" class="mt-0.5 w-5 h-5 rounded-md accent-blue-500 cursor-pointer shrink-0">
+          <div class="text-xs">
+            <span class="font-bold text-blue-300 block">4. Antrenman Sonu Soğuma & Kardiyo (5–8 dk)</span>
+            <span class="text-gray-300">Ağırlık antrenmanı bittikten sonra merdiven makinesi veya eğimli yürüyüş bandında orta tempoda yürü.</span>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <!-- DYNAMIC EXERCISE CARDS CONTAINER -->
+    <div id="exercisesContainer" class="space-y-4"></div>
+
+    <!-- WORKOUT COMPLETION & RESET ACTIONS -->
+    <section class="pt-2 space-y-2.5">
+      <button onclick="finishWorkout()" class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-emerald-950/60 flex items-center justify-center gap-2 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <span>Antrenmanı Tamamla & Kaydet</span>
+      </button>
+
+      <button onclick="confirmResetChecks()" class="w-full py-3 px-4 rounded-xl bg-gray-900 hover:bg-gray-800 active:scale-[0.99] border border-gray-800 text-gray-400 hover:text-gray-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+        <span>Günü Sıfırla (Sadece İşaretler Temizlenir)</span>
+      </button>
+    </section>
+
+  </main>
+
+  <!-- STICKY BOTTOM REST TIMER BAR (DİNLENME SAYACI) -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-[#0d1322]/95 backdrop-blur-md border-t border-gray-800 shadow-2xl sticky-bottom-safe">
+    <div class="max-w-2xl mx-auto px-3 pt-2.5">
+      <!-- Visual Progress Line -->
+      <div class="w-full h-1 bg-gray-800 rounded-full overflow-hidden mb-2">
+        <div id="restProgressBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <!-- Countdown Display + Controls -->
+        <div id="restTimerBox" class="relative flex items-center gap-2 bg-gray-900 border border-gray-700/90 rounded-xl px-2.5 py-1.5">
+          <div>
+            <span class="block text-[9px] uppercase tracking-wider text-gray-400 font-bold leading-none">Dinlenme</span>
+            <span id="restTimeDisplay" class="font-mono text-lg sm:text-xl font-extrabold text-white leading-tight">01:30</span>
+          </div>
+
+          <div class="flex items-center gap-1 ml-1">
+            <button id="restPlayPauseBtn" onclick="toggleRestTimer()" class="w-9 h-9 rounded-lg bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-gray-950 font-bold flex items-center justify-center transition" title="Başlat / Duraklat">
+              <svg id="restPlayIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <svg id="restPauseIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+            </button>
+            <button onclick="resetRestTimer()" class="w-9 h-9 rounded-lg bg-gray-800 hover:bg-gray-700 active:scale-95 text-gray-300 flex items-center justify-center transition" title="Sıfırla">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- -15s / +15s / Skip / Presets -->
+        <div class="flex items-center gap-1 flex-1 justify-end">
+          <button onclick="adjustRestTimer(-15)" class="py-2 px-2 rounded-xl bg-gray-800/90 hover:bg-gray-700 active:scale-95 border border-gray-700/70 text-xs font-bold text-gray-200 transition">-15s</button>
+          <button onclick="adjustRestTimer(15)" class="py-2 px-2 rounded-xl bg-gray-800/90 hover:bg-gray-700 active:scale-95 border border-gray-700/70 text-xs font-bold text-gray-200 transition">+15s</button>
+          <button onclick="skipRestTimer()" class="py-2 px-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 active:scale-95 border border-amber-500/35 text-xs font-bold text-amber-300 transition">Durdur</button>
+          <button onclick="startRestTimer(60)" class="hidden sm:inline-block py-2 px-2 rounded-xl bg-gray-800/90 hover:bg-gray-700 active:scale-95 border border-gray-700/70 text-xs font-bold text-emerald-300 transition">60s</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div id="toastContent" class="px-4 py-2.5 rounded-xl bg-gray-900 border border-emerald-500/50 text-white text-xs font-bold shadow-2xl flex items-center gap-2 whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastText">Bilgi</span>
+    </div>
+  </div>
+
+  <!-- MODAL 1: WORKOUT SUMMARY MODAL -->
+  <div id="summaryModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-gray-700 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-extrabold text-white">Tebrikler, Antrenman Tamamlandı!</h3>
+        <p id="summaryDayName" class="text-xs text-gray-400 font-medium">1. Gün: Ön Bacak & Göğüs</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-3 text-center">
+          <span class="block text-[11px] text-gray-400">Tamamlanan Set</span>
+          <span id="summarySets" class="text-lg font-extrabold text-emerald-400">18</span>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-3 text-center">
+          <span class="block text-[11px] text-gray-400">Toplam Hacim</span>
+          <span id="summaryVolume" class="text-lg font-extrabold text-white">0 kg</span>
+        </div>
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-3 text-center">
+          <span class="block text-[11px] text-gray-400">Geçen Süre</span>
+          <span id="summaryDuration" class="text-lg font-extrabold text-amber-400">00:00</span>
+        </div>
+      </div>
+
+      <div class="bg-emerald-500/10 border border-emerald-500/25 rounded-2xl p-3.5 text-xs text-emerald-200 leading-relaxed">
+        <strong>Kaydedildi:</strong> Bugün girdiğin ağırlık ve tekrar sayıları bir sonraki antrenmanın <em>"Önceki"</em> referans sütununa aktarıldı ve kutucuklar yeni seans için sıfırlandı.
+      </div>
+
+      <button onclick="closeModal('summaryModal')" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-sm transition">
+        Harika, Kapat
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CONFIRM RESET MODAL (No browser confirm()) -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-gray-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-extrabold text-white">İşaretler Sıfırlansın mı?</h3>
+      <p class="text-xs text-gray-300 leading-relaxed">
+        Bu günün tamamlandı kutucukları temizlenecek. Yazdığın <strong>ağırlık (kg)</strong> ve <strong>tekrar</strong> değerleri silinmeden korunacaktır.
+      </p>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="closeModal('resetModal')" class="py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 font-bold text-xs transition">
+          Vazgeç
+        </button>
+        <button onclick="executeResetChecks()" class="py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-extrabold text-xs transition">
+          Evet, Sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PROGRESSION & NUTRITION GUIDE MODAL -->
+  <div id="guideModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-gray-700 rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-gray-800 flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">İlerleme Kuralları & Beslenme Hedefi</h3>
+        <button onclick="closeModal('guideModal')" class="w-8 h-8 rounded-lg bg-gray-800 text-gray-400 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs text-gray-300 leading-relaxed">
+        <!-- Progression Rules -->
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-extrabold text-emerald-400 flex items-center gap-1.5">
+            <span>📈</span> İlerleme Kuralları (Progression)
+          </h4>
+          <div class="bg-gray-900/90 border border-gray-800 rounded-2xl p-3.5 space-y-2">
+            <p><strong class="text-white">1. İlk 2 Hafta (Teknik Önceliği):</strong> Ağırlık artırmaya çalışma. Her setin sonunda "2–3 tekrar daha yapabilirdim" diyeceğin bir ağırlık seç ve hareket formunu oturt.</p>
+            <p><strong class="text-white">2. Çift İlerleme Kuralı (Double Progression):</strong> Hedef aralık örneğin <strong>10–12 tekrar</strong> ise, 3 setin tamamında temiz formla 12 tekrara ulaştığında sonraki antrenmanda ağırlığı bir kademe artır (dambılda +1–2 kg, makinede +2.5–5 kg) ve tekrar sayısını 10'a çek.</p>
+            <p><strong class="text-white">3. Kontrollü Tempo:</strong> Ağırlığı kaldırırken 1–2 sn (nefes ver), tepe noktada 1 sn sık, indirirken mutlaka <strong>2–3 saniye</strong> yavaşça (nefes al) indir.</p>
+          </div>
+        </div>
+
+        <!-- Nutrition Targets -->
+        <div class="space-y-2.5">
+          <h4 class="text-sm font-extrabold text-amber-400 flex items-center gap-1.5">
+            <span>🥗</span> Günlük Beslenme Hedefleri (84 kg / 177 cm)
+          </h4>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-3">
+              <span class="text-[11px] text-gray-400 block">Günlük Kalori</span>
+              <strong class="text-sm text-white">2.050 – 2.150 kcal</strong>
+              <span class="text-[10px] text-emerald-400 block mt-0.5">Hafif açık (yağ yakımı)</span>
+            </div>
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-3">
+              <span class="text-[11px] text-gray-400 block">Protein Hedefi</span>
+              <strong class="text-sm text-emerald-400">145 – 165 g</strong>
+              <span class="text-[10px] text-gray-400 block mt-0.5">Kilo başına ~1.8 g</span>
+            </div>
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-3">
+              <span class="text-[11px] text-gray-400 block">Karbonhidrat</span>
+              <strong class="text-sm text-white">200 – 230 g</strong>
+              <span class="text-[10px] text-gray-400 block mt-0.5">Yulaf, pirinç, bulgur, patates</span>
+            </div>
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-3">
+              <span class="text-[11px] text-gray-400 block">Sağlıklı Yağ & Su</span>
+              <strong class="text-sm text-white">60–70 g / 2.5–3 L su</strong>
+              <span class="text-[10px] text-gray-400 block mt-0.5">Zeytinyağı, ceviz, avokado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-gray-800">
+        <button onclick="closeModal('guideModal')" class="w-full py-3 rounded-xl bg-gray-800 hover:bg-gray-700 text-white font-bold text-xs transition">
+          Anladım, Antrenmana Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: EMBEDDED VIDEO & HOW-TO MODAL ("▶ Nasıl Yapılır?") -->
+  <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" onclick="if(event.target === this) closeVideoModal()">
+    <div class="bg-[#111827] border border-gray-700 rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-4 py-3.5 border-b border-gray-800 flex items-start justify-between gap-2 bg-gray-900/80">
+        <div>
+          <span id="videoModalEquip" class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/25 mb-1">
+            Ekipman
+          </span>
+          <h3 id="videoModalTitle" class="text-base sm:text-lg font-extrabold text-white leading-snug">Hareket Adı</h3>
+          <p id="videoModalMuscles" class="text-xs text-gray-400 font-medium mt-0.5">Çalışan Kaslar</p>
+        </div>
+        <button onclick="closeVideoModal()" class="w-9 h-9 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white flex items-center justify-center shrink-0 transition" aria-label="Videoyu Kapat">
+          ✕
+        </button>
+      </div>
+
+      <!-- Scrollable Modal Body -->
+      <div class="p-4 overflow-y-auto space-y-4">
+        <!-- Responsive 16:9 YouTube Embed Container -->
+        <div class="relative w-full pt-[56.25%] bg-black rounded-2xl overflow-hidden border border-gray-800 shadow-inner">
+          <iframe
+            id="youtubeIframe"
+            class="absolute inset-0 w-full h-full"
+            src=""
+            title="Hareket Nasıl Yapılır Videosu"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+          <div id="localVideoNotice" class="hidden absolute inset-0 flex flex-col items-center justify-center gap-2 p-5 text-center text-xs text-gray-300 bg-gray-950">
+            <strong class="text-sm text-white">Video bu açılışta oynatılamıyor</strong>
+            <span>Sayfa telefona indirilmiş dosya olarak açıldığı için YouTube videoyu engelliyor. Sayfayı web adresinden (GitHub Pages / Netlify) açtığında video burada oynar. Şimdilik aşağıdaki “YouTube’da Aç” düğmesini kullan.</span>
+          </div>
+        </div>
+
+        <!-- Direct YouTube Fallback Button -->
+        <div class="flex items-center justify-between gap-2 bg-gray-900/90 border border-gray-800 rounded-xl px-3 py-2">
+          <span class="text-[11px] text-gray-400">Video tarayıcıda açılmazsa:</span>
+          <a id="youtubeExternalLink" href="#" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>YouTube'da Aç</span>
+          </a>
+        </div>
+
+        <!-- Step-by-step Execution Guide -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Adım Adım Uygulanışı</h4>
+          <ol id="videoModalSteps" class="space-y-2 text-xs text-gray-200 leading-relaxed"></ol>
+        </div>
+
+        <!-- Key Coaching Tip -->
+        <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed flex items-start gap-2.5">
+          <span class="text-base shrink-0">💡</span>
+          <div>
+            <strong class="block text-amber-300 mb-0.5">Dikkat Edilmesi Gereken İpucu</strong>
+            <span id="videoModalTip">İpucu metni</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-3.5 border-t border-gray-800 bg-gray-900/60">
+        <button onclick="closeVideoModal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold text-xs transition">
+          Videoyu Kapat & Sete Dön
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PROGRAM DATA DEFINITION (%95 Machine & Cable + Arm Priority)
+    // =========================================================================
+    const PROGRAM_DATA = {
+      day1: {
+        shortTitle: 'Ön Bacak & Göğüs',
+        fullTitle: '1. Gün: Ön Bacak, Göğüs & Kollar',
+        muscleSummary: 'Birincil: Ön Bacak, Göğüs, Sırt • Kol Önceliği: Triceps & Biceps',
+        exercises: [
+          {
+            id: 'd1_e1',
+            num: 1,
+            name: '45° Leg Press (Plaka Yüklemeli)',
+            subName: '45° Leg Press Machine',
+            equipment: '45° Leg Press Makinesi',
+            muscles: 'Ön bacak, Kalça',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 90,
+            defaultWeight: 40,
+            defaultReps: 10,
+            videoId: 'EotSw18oR9w',
+            cues: [
+              'Sırtınızı ve kalçanızı koltuğa tam yaslayın; ayaklarınızı platformun ortasına omuz genişliğinde yerleştirin.',
+              'Emniyet mandallarını açın, nefes alarak dizlerinizi göğsünüze doğru 90 derece bükülene dek kontrollü indirin.',
+              'Topuklarınızdan güç alarak platformu yukarı itin; tepe noktada dizlerinizi tamamen kilitlemeyin.'
+            ],
+            tip: 'İndirme sırasında kalçanız koltuktan kalkıyorsa ağırlığı çok aşağı indiriyorsunuz demektir; belinizi mindere sabit tutun.'
+          },
+          {
+            id: 'd1_e2',
+            num: 2,
+            name: 'Plaka Yüklemeli Oturarak Göğüs Press (Sarı Kollu)',
+            subName: 'Seated Chest Press Machine',
+            equipment: 'Oturarak Göğüs Press (Sarı Kollu)',
+            muscles: 'Göğüs, Ön omuz, Arka kol',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 90,
+            defaultWeight: 15,
+            defaultReps: 10,
+            videoId: 'Qu7-ceCvq7w',
+            cues: [
+              'Koltuk yüksekliğini tutamaçlar tam göğüs ucu hizanıza gelecek şekilde ayarlayın.',
+              'Kürek kemiklerinizi mindere bastırın ve omuzlarınızı aşağıda sabit tutun.',
+              'Nefes vererek kolları ileri itin, 2–3 saniyede kontrollü başlangıç konumuna indirin.'
+            ],
+            tip: 'İtiş sırasında omuzlarınızı öne yuvarlamayın, göğsünüz hep yukarıda kalsın.'
+          },
+          {
+            id: 'd1_e3',
+            num: 3,
+            name: 'Plaka Yüklemeli Lat Pulldown (Diz Destekli)',
+            subName: 'Plate-Loaded Lat Pulldown',
+            equipment: 'Diz Destekli Lat Pulldown (Sarı Kollu)',
+            muscles: 'Sırt genişliği (Kanat), Ön kol',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 75,
+            defaultWeight: 20,
+            defaultReps: 10,
+            videoId: 'bNmvKpJSWKM',
+            cues: [
+              'Diz pedini bacaklarınızı sabitleyecek yüksekliğe indirin ve kolları omuz genişliğinden biraz geniş kavrayın.',
+              'Gövdenizi çok hafif (10–15°) geriye yatırın ve omuzlarınızı kulaklarınızdan uzaklaştırın.',
+              'Nefes vererek dirseklerinizi yanlardan aşağı bastırıp kolları üst göğsünüze çekin.'
+            ],
+            tip: 'Ağırlığı kollarınızla değil dirseklerinizi kalçanıza doğru bastırarak çekin.'
+          },
+          {
+            id: 'd1_e4',
+            num: 4,
+            name: 'Kabloda Lateral Raise (Alçak Makara)',
+            subName: 'Cable Lateral Raise',
+            equipment: 'Kablo İstasyonu (Tek Tutamaç)',
+            muscles: 'Yan omuz',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 12–15 tekrar (her kol)',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 5,
+            defaultReps: 12,
+            videoId: 'JlT2xB92lY8',
+            cues: [
+              'Makarayı en alt seviyeye alın, tutamacı karşı elinizle kavrayın; kablo vücudunuzun önünden geçsin.',
+              'Omuzlarınızı yukarı çekmeden, dirsekte hafif bükümle kolu yana omuz hizasına kaldırın.',
+              'Omuz hizasında 1 sn duraklayıp 2–3 saniyede yavaşça indirin; bir kolu bitirip diğerine geçin.'
+            ],
+            tip: 'Omuz başlarını genişletmek belinizi görsel olarak daha ince gösterir.'
+          },
+          {
+            id: 'd1_e5',
+            num: 5,
+            name: 'Kabloda Rope Triceps Pushdown',
+            subName: 'Rope Triceps Pushdown',
+            equipment: 'Kablo İstasyonu + İp Aparatı',
+            muscles: 'Arka kol (Triceps)',
+            isArmPriority: true,
+            setsCount: 3,
+            repTargetText: '3 set × 12–15 tekrar',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 10,
+            defaultReps: 12,
+            videoId: '1FjkhpZsaxc',
+            cues: [
+              'Makarayı en üst seviyeye alın, ipi kavrayın ve gövdenizi çok hafif öne eğin.',
+              'Dirseklerinizi kaburgalarınıza sabitleyin; hareket boyunca ileri-geri oynamasın.',
+              'Nefes vererek ipi aşağı itin ve en altta iki ucu dışa doğru açarak arka kolu 1 sn sıkın.'
+            ],
+            tip: 'Üst kolunuz tamamen sabit kalmalı, sadece dirsekten aşağısı hareket etmelidir.'
+          },
+          {
+            id: 'd1_e6',
+            num: 6,
+            name: 'Kabloda Biceps Curl (Alçak Makara)',
+            subName: 'Cable Biceps Curl',
+            equipment: 'Kablo İstasyonu + Düz Bar/Tutamaç',
+            muscles: 'Ön kol (Biceps)',
+            isArmPriority: true,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 10,
+            defaultReps: 10,
+            videoId: 'CrbTqNOlFgE',
+            cues: [
+              'Makarayı en alt seviyeye indirin, düz barı veya tutamacı avuç içleri yukarı bakacak şekilde kavrayın.',
+              'Dirseklerinizi gövdenizin iki yanına sabitleyin ve omuzlarınızı geride tutun.',
+              'Belinizden sallanmadan nefes vererek ağırlığı omuz hizasına kaldırın ve 2–3 saniyede indirin.'
+            ],
+            tip: 'Kablo sayesinde hareketin en alt noktasında bile biceps kasınız sürekli gerilim altında kalır.'
+          }
+        ]
+      },
+      day2: {
+        shortTitle: 'Arka Bacak & Sırt',
+        fullTitle: '2. Gün: Arka Bacak, Sırt & Kollar',
+        muscleSummary: 'Birincil: Arka Bacak, Sırt, Üst Göğüs • Kol Önceliği: Baş Üstü Triceps & EZ Bar Curl',
+        exercises: [
+          {
+            id: 'd2_e1',
+            num: 1,
+            name: 'Prone Leg Curl (Yüzüstü Arka Bacak Makinesi)',
+            subName: 'Prone Leg Curl Machine',
+            equipment: 'Leg Curl Makinesi (Ağırlık Bloklu)',
+            muscles: 'Arka bacak (Hamstrings)',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 75,
+            defaultWeight: 20,
+            defaultReps: 10,
+            videoId: 'FRy58-v0YII',
+            cues: [
+              'Makineye yüzüstü uzanın, diz kapağınız sehpanın kenarıyla aynı hizada olsun ve ayak pedini bilek arkasına ayarlayın.',
+              'Tutamaçları sıkıca kavrayıp kalçanızı sehpaya bastırın; nefes vererek topuklarınızı kalçanıza doğru çekin.',
+              'Tepe noktada arka bacağı 1 sn sıkın ve 2–3 saniyede yavaşça indirin.'
+            ],
+            tip: 'Ağırlığı çekerken kalçanız sehpadan yukarı kalkıyorsa ağırlık fazladır; bir kademe düşürün.'
+          },
+          {
+            id: 'd2_e2',
+            num: 2,
+            name: 'Göğüs Destekli T-Bar Row',
+            subName: 'Chest-Supported T-Bar Row',
+            equipment: 'Göğüs Destekli T-Bar Row Makinesi',
+            muscles: 'Orta sırt, Kanat, Arka omuz',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 90,
+            defaultWeight: 15,
+            defaultReps: 10,
+            videoId: '-avLxYko1k0',
+            cues: [
+              'Göğsünüzü mindere tam yaslayın ve ayaklarınızı ayaklık plakasına sağlam basın.',
+              'Tutamaçları kavrayın ve göğsünüzü minderden kaldırmadan dirseklerinizi geriye çekin.',
+              'Tepe noktada kürek kemiklerinizi birbirine yaklaştırıp 2 saniyede geri bırakın.'
+            ],
+            tip: 'Göğüs desteği belinizi korur; ağırlığı çekmek için göğsünüzü minderden ayırmayın.'
+          },
+          {
+            id: 'd2_e3',
+            num: 3,
+            name: 'Plaka Yüklemeli Incline Göğüs Press (Sarı Kollu)',
+            subName: 'Incline Chest Press Machine',
+            equipment: 'Incline Göğüs Press (Sarı Kollu)',
+            muscles: 'Üst göğüs, Ön omuz, Arka kol',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 75,
+            defaultWeight: 15,
+            defaultReps: 10,
+            videoId: 'i3e4CG5tnfs',
+            cues: [
+              'Koltuğu tutamaçlar üst göğüs (köprücük kemiği altı) hizasında kalacak şekilde ayarlayın.',
+              'Sırtınızı ve başınızı mindere yaslayın, dirseklerinizi itiş açısıyla aynı hizada tutun.',
+              'Nefes vererek kolları yukarı-ileri itin ve kontrollü indirin.'
+            ],
+            tip: 'Üst göğüs dolgunluğu omuz-göğüs geçişini belirginleştirir ve göğsü toplu gösterir.'
+          },
+          {
+            id: 'd2_e4',
+            num: 4,
+            name: '45° Hyperextension (Kalça & Alt Sırt)',
+            subName: '45° Back & Glute Extension',
+            equipment: '45° Hyperextension Sehpası',
+            muscles: 'Kalça, Arka bacak, Bel',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 12–15 tekrar',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 75,
+            defaultWeight: 0,
+            defaultReps: 12,
+            videoId: 'dsux0tw_lJ0',
+            cues: [
+              'Üst pedi kalça kemiğinizin hemen altına (üst uyluğa) ayarlayın.',
+              'Ellerinizi göğsünüzde çaprazlayın, sırtınızı düz tutarak kalçanızdan öne eğilin.',
+              'Kalçanızı sıkarak gövdeniz bacaklarınızla düz bir çizgi olana dek kalkın.'
+            ],
+            tip: 'Tepe noktasında belinizi geriye aşırı bükmeyin, hareketi kalça sıkışıyla bitirin.'
+          },
+          {
+            id: 'd2_e5',
+            num: 5,
+            name: 'Kabloda Baş Üstü Triceps Uzatma',
+            subName: 'Cable Overhead Triceps Extension',
+            equipment: 'Kablo İstasyonu + İp Aparatı',
+            muscles: 'Arka kol uzun baş',
+            isArmPriority: true,
+            setsCount: 3,
+            repTargetText: '3 set × 12–15 tekrar',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 10,
+            defaultReps: 12,
+            videoId: '9Ark9S11uXw',
+            cues: [
+              'Makarayı en alt seviyeye alın, sırtınızı istasyona dönüp ipi başınızın arkasından kavrayın.',
+              'Bir adım öne çıkıp gövdenizi hafif öne eğin, dirseklerinizi başınızın iki yanında sabit tutun.',
+              'Nefes vererek ön kollarınızı ileri-yukarı tam açın ve arka kolu sıkın.'
+            ],
+            tip: 'Baş üstü pozisyon tricepsin en büyük parçası olan uzun başı maksimum esnetir ve büyütür.'
+          },
+          {
+            id: 'd2_e6',
+            num: 6,
+            name: 'EZ Bar Biceps Curl',
+            subName: 'EZ Bar Ön Kol Büküş',
+            equipment: 'EZ Bar + Plakalar (veya Kablo EZ Bar)',
+            muscles: 'Ön kol (Biceps)',
+            isArmPriority: true,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 10,
+            defaultReps: 10,
+            videoId: 'KFinlAT6aEo',
+            cues: [
+              'EZ barı bileklerinize en rahat gelen açılı kısımlardan kavrayın, dik durun.',
+              'Dirseklerinizi gövdenize sabitleyin ve barı omuz hizasına doğru kaldırın.',
+              'Tepe noktada 1 sn sıkıp 3 saniyede kontrollü olarak başlangıç konumuna indirin.'
+            ],
+            tip: 'EZ bar düz bara göre bilek eklemine binen stresi azaltır ve daha temiz odaklanma sağlar.'
+          }
+        ]
+      },
+      day3: {
+        shortTitle: 'Hack Squat & Omuz',
+        fullTitle: '3. Gün: Hack Squat, Omuz, Core & Kollar',
+        muscleSummary: 'Birincil: Hack Squat, Sırt, Omuz, Göğüs • Kol Önceliği: Tek Kol Triceps & Hammer Curl',
+        exercises: [
+          {
+            id: 'd3_e1',
+            num: 1,
+            name: 'Hack Squat (Plaka Yüklemeli)',
+            subName: 'Hack Squat Machine',
+            equipment: 'Hack Squat Makinesi',
+            muscles: 'Ön bacak, Kalça',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 90,
+            defaultWeight: 20,
+            defaultReps: 10,
+            videoId: 'g9i05umL5vc',
+            cues: [
+              'Omuz pedlerinin altına girin, sırtınızı ve belinizi mindere tam yaslayın; ayaklarınızı platformun ortasına koyun.',
+              'Emniyet kollarını açın, nefes alarak dizleriniz 90 derece bükülene kadar kontrollü çömelin.',
+              'Topuklarınızdan platformu iterek başlangıç konumuna kalkın.'
+            ],
+            tip: 'Sırt desteği sayesinde belinize yük binmeden ön bacak kaslarını güvenle çalıştırır.'
+          },
+          {
+            id: 'd3_e2',
+            num: 2,
+            name: 'Oturarak Kablo Row (Alçak Makara, V-Tutamaç)',
+            subName: 'Seated Cable Row (V-Bar)',
+            equipment: 'Seated Cable Row (V-Tutamaç)',
+            muscles: 'Sırt kalınlığı, Orta sırt',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 75,
+            defaultWeight: 25,
+            defaultReps: 10,
+            videoId: 'qD1WZ5pSuvk',
+            cues: [
+              'Ayaklarınızı plakaya basın, dizler hafif kırık ve omurga tamamen dik oturun.',
+              'Belinizi geriye sallamadan V-tutamacı göbek/alt göğüs hizanıza çekin.',
+              'Dirseklerinizi gövdeye yakın geriye sürün ve kürek kemiklerini 1 sn sıkıştırın.'
+            ],
+            tip: 'Omuzlarınızı kulaklarınıza doğru kaldırmayın, boynunuz hep uzun kalsın.'
+          },
+          {
+            id: 'd3_e3',
+            num: 3,
+            name: 'Ağırlık Bloklu Omuz Press Makinesi',
+            subName: 'Machine Shoulder Press',
+            equipment: 'Omuz Press Makinesi',
+            muscles: 'Ön ve yan omuz, Arka kol',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 10–12 tekrar',
+            minReps: 10,
+            maxReps: 12,
+            unitType: 'reps',
+            restSeconds: 75,
+            defaultWeight: 15,
+            defaultReps: 10,
+            videoId: '6v4nrRVySj0',
+            cues: [
+              'Koltuğu tutamaçlar kulak/çene hizanızda başlayacak şekilde ayarlayın.',
+              'Sırtınızı mindere tam yaslayın, karın kaslarınızı sıkın ve nefes vererek kolları yukarı itin.',
+              'Dirsekleri tepede kilitlemeden 2–3 saniyede kontrollü geri indirin.'
+            ],
+            tip: 'Makine hareket yolunu sabitlediği için omuz eklemini koruyarak güvenli gelişim sağlar.'
+          },
+          {
+            id: 'd3_e4',
+            num: 4,
+            name: 'Cable Crossover (Kabloda Göğüs Sıkıştırma)',
+            subName: 'Cable Crossover / Chest Fly',
+            equipment: 'Cable Crossover İstasyonu',
+            muscles: 'Göğüs izolasyonu',
+            isArmPriority: false,
+            setsCount: 3,
+            repTargetText: '3 set × 12–15 tekrar',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 7.5,
+            defaultReps: 12,
+            videoId: 'I-Ue34qLxc4',
+            cues: [
+              'Makaraları göğüs/omuz hizasına ayarlayın, bir adım öne çıkıp dengeli durun.',
+              'Dirseklerinizde sabit hafif bir bükümle kolları yanlardan öne doğru kucaklar gibi birleştirin.',
+              'Elleriniz ortada buluştuğunda göğsünüzü 1 sn sıkın ve yavaşça açın.'
+            ],
+            tip: 'Kollarınızı tamamen düz kilitlemeyin, dirsek açınız hareket boyunca sabit kalsın.'
+          },
+          {
+            id: 'd3_e5',
+            num: 5,
+            name: 'Tek Kol Kablo Triceps İtiş',
+            subName: 'Single-Arm Cable Triceps Pushdown',
+            equipment: 'Kablo İstasyonu (Tek Tutamaç)',
+            muscles: 'Arka kol simetri ve izolasyon',
+            isArmPriority: true,
+            setsCount: 3,
+            repTargetText: '3 set × 12–15 tekrar (her kol)',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 5,
+            defaultReps: 12,
+            videoId: 'VAHZcPAUwdQ',
+            cues: [
+              'Üst makaraya tekli tutamaç takın, dirseğinizi gövdenize sabitleyin.',
+              'Nefes vererek kolunuzu aşağı tam düzleşene kadar itin ve arka kolu sıkın.',
+              'Her iki kol için de 12–15 tekrarı eşit formda tamamlayın.'
+            ],
+            tip: 'Tek kol çalışmak sağ ve sol kol arasındaki güç ve hacim farkını giderir.'
+          },
+          {
+            id: 'd3_e6',
+            num: 6,
+            name: 'Kabloda Halat Hammer Curl',
+            subName: 'Cable Rope Hammer Curl',
+            equipment: 'Alçak Kablo + İp Aparatı',
+            muscles: 'Brachialis (pazının altındaki kas) ve ön kol',
+            isArmPriority: true,
+            setsCount: 3,
+            repTargetText: '3 set × 12–15 tekrar',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 60,
+            defaultWeight: 10,
+            defaultReps: 12,
+            videoId: 'YC9QZiti-40',
+            cues: [
+              'Alt makaraya ip aparatını takın, avuç içleri birbirine bakacak (çekiç tutuşu) şekilde kavrayın.',
+              'Dirsekleri yanlara sabitleyip ipi omuzlarınıza doğru kaldırın.',
+              'Tepe noktada ön kolu sıkın ve 2–3 saniyede kontrollü indirin.'
+            ],
+            tip: 'Hammer curl, pazının altındaki brachialis kasını ve ön kolu geliştirerek kolu yandan daha kalın gösterir.'
+          },
+          {
+            id: 'd3_e7',
+            num: 7,
+            name: 'Oturarak Baldır Makinesi (Seated Calf Raise)',
+            subName: 'Seated Calf Raise Machine',
+            equipment: 'Oturarak Baldır Makinesi (Plaka Yüklemeli)',
+            muscles: 'Baldır (Kalf)',
+            isArmPriority: false,
+            setsCount: 2,
+            repTargetText: '2 set × 12–15 tekrar',
+            minReps: 12,
+            maxReps: 15,
+            unitType: 'reps',
+            restSeconds: 45,
+            defaultWeight: 15,
+            defaultReps: 12,
+            videoId: 'z1N8ZRsb4bg',
+            cues: [
+              'Ayak parmak uçlarınızı platforma yerleştirin ve diz pedini uyluklarınızın üzerine sabitleyin.',
+              'Topuklarınızı aşağı doğru tam esnetin, ardından parmak uçlarınızda yükselerek baldırı 1 sn sıkın.',
+              'Zıplamadan, yavaş ve kontrollü tempoda tekrarlayın.'
+            ],
+            tip: 'En alt ve en üst noktada 1 saniye duraklamak baldır gelişimini hızlandırır.'
+          },
+          {
+            id: 'd3_e8',
+            num: 8,
+            name: 'Plank (Gövde Stabilizasyonu)',
+            subName: 'Core İzometrik Duruş',
+            equipment: 'Mat',
+            muscles: 'Karın (Core) ve bel dengesi',
+            isArmPriority: false,
+            setsCount: 2,
+            repTargetText: '2 set × 30–45 sn',
+            minReps: 30,
+            maxReps: 45,
+            unitType: 'seconds',
+            restSeconds: 45,
+            defaultWeight: 0,
+            defaultReps: 35,
+            videoId: 'xe2MXatLTUw',
+            cues: [
+              'Dirsekler tam omuzların altında, ön kollar ve ayak parmak uçları üzerinde yükselin.',
+              'Kalçanızı düşürmeden ve yukarı dikmeden baş-topuk düz çizgisini koruyun.',
+              'Karın ve kalça kaslarını sıkarak düzenli nefes alıp verin.'
+            ],
+            tip: 'Süreyi uzatmak için formu bozmayın; bel çökmeye ya da kalça kalkmaya başladığında seti bitirin.'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'gym_tracker_machine_v3';
+
+    function buildDefaultDayState(dayKey) {
+      const exercises = {};
+      PROGRAM_DATA[dayKey].exercises.forEach(ex => {
+        exercises[ex.id] = {
+          sets: Array.from({ length: ex.setsCount }, () => ({
+            weight: ex.defaultWeight,
+            reps: ex.defaultReps,
+            completed: false
+          })),
+          previous: []
+        };
+      });
+      return { warmup: [false, false, false], cooldown: false, exercises };
+    }
+
+    function buildDefaultState() {
+      const days = {};
+      Object.keys(PROGRAM_DATA).forEach(k => { days[k] = buildDefaultDayState(k); });
+      return { activeDay: 'day1', completedWorkoutsCount: 0, days };
+    }
+
+    function safeNumber(value, fallback) {
+      const n = Number(value);
+      return Number.isFinite(n) && n >= 0 ? n : fallback;
+    }
+
+    // Kayıtlı veriyi okur; program değişse bile (hareket/set sayısı) güvenle birleştirir.
+    function loadState() {
+      const fresh = buildDefaultState();
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      } catch (e) {
+        saved = null;
+      }
+      if (!saved || typeof saved !== 'object') return fresh;
+
+      if (PROGRAM_DATA[saved.activeDay]) fresh.activeDay = saved.activeDay;
+      fresh.completedWorkoutsCount = safeNumber(saved.completedWorkoutsCount, 0);
+
+      Object.keys(PROGRAM_DATA).forEach(dayKey => {
+        const savedDay = saved.days && saved.days[dayKey];
+        if (!savedDay) return;
+        const freshDay = fresh.days[dayKey];
+
+        if (Array.isArray(savedDay.warmup)) {
+          freshDay.warmup = freshDay.warmup.map((_, i) => Boolean(savedDay.warmup[i]));
+        }
+        freshDay.cooldown = Boolean(savedDay.cooldown);
+
+        PROGRAM_DATA[dayKey].exercises.forEach(ex => {
+          const savedEx = savedDay.exercises && savedDay.exercises[ex.id];
+          if (!savedEx) return;
+          const freshEx = freshDay.exercises[ex.id];
+
+          freshEx.sets = freshEx.sets.map((def, i) => {
+            const s = Array.isArray(savedEx.sets) ? savedEx.sets[i] : null;
+            if (!s) return def;
+            return {
+              weight: safeNumber(s.weight, def.weight),
+              reps: safeNumber(s.reps, def.reps),
+              completed: Boolean(s.completed)
+            };
+          });
+
+          freshEx.previous = Array.isArray(savedEx.previous)
+            ? savedEx.previous.slice(0, ex.setsCount).map(p => (p ? {
+                weight: safeNumber(p.weight, 0),
+                reps: safeNumber(p.reps, 0)
+              } : null))
+            : [];
+        });
+      });
+
+      return fresh;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        // Depolama kapalıysa (gizli sekme vb.) uygulama yine çalışır, sadece kaydetmez.
+      }
+    }
+
+    const appState = loadState();
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function formatMMSS(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const m = Math.floor(s / 60);
+      return `${String(m).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    // Telefonlarda ses ancak bir dokunuştan sonra açılabildiği için
+    // ses bağlamı her dokunuşta "uyandırılır".
+    let audioCtx = null;
+    function unlockAudio() {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        audioCtx = audioCtx || new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) { /* ses desteklenmiyor */ }
+    }
+
+    function playBeep() {
+      try {
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        unlockAudio();
+        if (!audioCtx) return;
+        [0, 0.25, 0.5].forEach(offset => {
+          const t = audioCtx.currentTime + offset;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.3, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.2);
+        });
+      } catch (e) { /* ses çalınamadı */ }
+    }
+
+    // =========================================================================
+    // 4. TIMERS (saat damgasıyla çalışır: ekran kilitlense de sapmaz)
+    // =========================================================================
+    const SESSION_LIMIT_SECONDS = 60 * 60;
+    let sessionSeconds = 0;
+    let sessionRunning = false;
+    let sessionInterval = null;
+    let sessionStartedAt = 0;
+    let sessionBaseSeconds = 0;
+    let sessionCountdownMode = false;
+
+    function updateSessionTimerUI() {
+      const display = document.getElementById('sessionTimerDisplay');
+      const label = document.getElementById('sessionTimerLabel');
+      if (sessionCountdownMode) {
+        const left = SESSION_LIMIT_SECONDS - sessionSeconds;
+        label.textContent = 'Kalan (60 dk)';
+        display.textContent = left >= 0 ? formatMMSS(left) : `+${formatMMSS(-left)}`;
+      } else {
+        label.textContent = 'Süre (60 dk)';
+        display.textContent = formatMMSS(sessionSeconds);
+      }
+      const over = sessionSeconds > SESSION_LIMIT_SECONDS;
+      display.classList.toggle('text-red-400', over);
+      display.classList.toggle('text-amber-400', !over);
+    }
+
+    function toggleSessionTimerMode() {
+      sessionCountdownMode = !sessionCountdownMode;
+      updateSessionTimerUI();
+      showToast(sessionCountdownMode ? '60 dk geri sayım modu' : 'Kronometre modu');
+    }
+
+    function tickSession() {
+      sessionSeconds = sessionBaseSeconds + Math.floor((Date.now() - sessionStartedAt) / 1000);
+      updateSessionTimerUI();
+    }
+
+    function toggleSessionTimer() {
+      const playIcon = document.getElementById('sessionPlayIcon');
+      const pauseIcon = document.getElementById('sessionPauseIcon');
+      if (sessionRunning) {
+        tickSession();
+        clearInterval(sessionInterval);
+        sessionRunning = false;
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      } else {
+        sessionRunning = true;
+        sessionBaseSeconds = sessionSeconds;
+        sessionStartedAt = Date.now();
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+        sessionInterval = setInterval(tickSession, 1000);
+      }
+    }
+
+    function ensureSessionTimerStarted() {
+      if (!sessionRunning) {
+        toggleSessionTimer();
+      }
+    }
+
+    function resetSessionTimer() {
+      if (sessionRunning) {
+        toggleSessionTimer();
+      }
+      sessionSeconds = 0;
+      sessionBaseSeconds = 0;
+      updateSessionTimerUI();
+      showToast('Antrenman süresi sıfırlandı.');
+    }
+
+    // Sticky Rest Timer (Dinlenme Sayacı)
+    let restTotalSeconds = 90;
+    let restRemainingSeconds = 90;
+    let restRunning = false;
+    let restInterval = null;
+    let restEndsAt = 0;
+
+    function updateRestTimerUI() {
+      const display = document.getElementById('restTimeDisplay');
+      const bar = document.getElementById('restProgressBar');
+      const box = document.getElementById('restTimerBox');
+      const playIcon = document.getElementById('restPlayIcon');
+      const pauseIcon = document.getElementById('restPauseIcon');
+
+      display.textContent = formatMMSS(restRemainingSeconds);
+
+      const pct = restTotalSeconds > 0
+        ? ((restTotalSeconds - restRemainingSeconds) / restTotalSeconds) * 100
+        : 0;
+      bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+
+      if (restRunning) {
+        box.classList.add('timer-active-pulse', 'border-emerald-500/70');
+        display.classList.add('text-emerald-400');
+        playIcon.classList.add('hidden');
+        pauseIcon.classList.remove('hidden');
+      } else {
+        box.classList.remove('timer-active-pulse', 'border-emerald-500/70');
+        display.classList.remove('text-emerald-400');
+        playIcon.classList.remove('hidden');
+        pauseIcon.classList.add('hidden');
+      }
+    }
+
+    function secondsUntilRestEnds() {
+      return Math.max(0, Math.ceil((restEndsAt - Date.now()) / 1000));
+    }
+
+    function runRestCountdown() {
+      clearInterval(restInterval);
+      restRunning = true;
+      restEndsAt = Date.now() + restRemainingSeconds * 1000;
+      updateRestTimerUI();
+      restInterval = setInterval(() => {
+        restRemainingSeconds = secondsUntilRestEnds();
+        if (restRemainingSeconds <= 0) {
+          clearInterval(restInterval);
+          restRunning = false;
+          updateRestTimerUI();
+          playBeep();
+          showToast('Dinlenme süresi bitti! Sıradaki sete hazırsın.');
+        } else {
+          updateRestTimerUI();
+        }
+      }, 250);
+    }
+
+    function startRestTimer(seconds) {
+      if (seconds <= 0) return;
+      unlockAudio();
+      restTotalSeconds = seconds;
+      restRemainingSeconds = seconds;
+      runRestCountdown();
+    }
+
+    function toggleRestTimer() {
+      unlockAudio();
+      if (restRunning) {
+        clearInterval(restInterval);
+        restRemainingSeconds = secondsUntilRestEnds();
+        restRunning = false;
+        updateRestTimerUI();
+      } else {
+        if (restRemainingSeconds <= 0) {
+          restRemainingSeconds = restTotalSeconds;
+        }
+        runRestCountdown();
+      }
+    }
+
+    function resetRestTimer() {
+      clearInterval(restInterval);
+      restRunning = false;
+      restRemainingSeconds = restTotalSeconds;
+      updateRestTimerUI();
+    }
+
+    function adjustRestTimer(deltaSeconds) {
+      if (restRunning) {
+        restEndsAt = Math.max(Date.now(), restEndsAt + deltaSeconds * 1000);
+        restRemainingSeconds = secondsUntilRestEnds();
+      } else {
+        restRemainingSeconds = Math.max(0, restRemainingSeconds + deltaSeconds);
+      }
+      if (restRemainingSeconds > restTotalSeconds) {
+        restTotalSeconds = restRemainingSeconds;
+      }
+      updateRestTimerUI();
+    }
+
+    function skipRestTimer() {
+      clearInterval(restInterval);
+      restRunning = false;
+      restRemainingSeconds = 0;
+      updateRestTimerUI();
+      showToast('Dinlenme atlandı, sıradaki sete geçebilirsin!');
+    }
+
+    // =========================================================================
+    // 5. UI RENDERING & INTERACTIONS
+    // =========================================================================
+    function switchDay(dayKey) {
+      appState.activeDay = dayKey;
+      saveState();
+      renderApp();
+    }
+
+    function renderApp() {
+      const dayKey = appState.activeDay;
+      const dayConfig = PROGRAM_DATA[dayKey];
+      const dayState = appState.days[dayKey];
+
+      // Update completed workouts badge
+      document.getElementById('totalWorkoutsBadge').textContent = appState.completedWorkoutsCount;
+
+      // Update Tabs Styling
+      ['day1', 'day2', 'day3'].forEach(k => {
+        const tab = document.getElementById(`tab-${k}`);
+        if (k === dayKey) {
+          tab.className = 'day-tab py-2 px-2 rounded-lg text-xs font-extrabold transition-all text-center leading-snug bg-emerald-500 text-gray-950 shadow-md';
+        } else {
+          tab.className = 'day-tab py-2 px-2 rounded-lg text-xs font-semibold transition-all text-center leading-snug text-gray-400 hover:text-gray-200 hover:bg-gray-800/60';
+        }
+      });
+
+      // Update Day Banner
+      document.getElementById('dayFullTitle').textContent = dayConfig.fullTitle;
+      document.getElementById('dayMuscleSummary').textContent = dayConfig.muscleSummary;
+
+      // Update Warmup & Cooldown Checkboxes
+      dayState.warmup.forEach((checked, idx) => {
+        const cb = document.getElementById(`warm-${idx}`);
+        if (cb) cb.checked = checked;
+      });
+      const coolCb = document.getElementById('cool-0');
+      if (coolCb) coolCb.checked = dayState.cooldown;
+      const warmCoolDone = dayState.warmup.filter(Boolean).length + (dayState.cooldown ? 1 : 0);
+      document.getElementById('warmupBadge').textContent = `${warmCoolDone}/4`;
+
+      // Render Exercise Cards
+      const container = document.getElementById('exercisesContainer');
+      container.innerHTML = '';
+
+      dayConfig.exercises.forEach(ex => {
+        const exState = dayState.exercises[ex.id];
+        const allSetsCompleted = exState.sets.every(s => s.completed);
+        const reachedTopTarget = exState.sets.every(s => s.completed && Number(s.reps) >= ex.maxReps);
+
+        const unitHeader = ex.unitType === 'seconds'
+          ? 'Süre (sn)'
+          : ex.unitType === 'minutes'
+            ? 'Süre (dk)'
+            : 'Tekrar';
+
+        const showWeightColumn = ex.unitType === 'reps';
+
+        const card = document.createElement('article');
+        card.className = `rounded-2xl border transition-all duration-200 overflow-hidden ${
+          allSetsCompleted
+            ? 'bg-[#0e1b18] border-emerald-500/45 shadow-lg shadow-emerald-950/30'
+            : ex.isArmPriority
+              ? 'bg-[#111827] border-amber-500/30'
+              : 'bg-[#111827] border-gray-800'
+        }`;
+
+        // Build Set Rows HTML
+        const setsHTML = exState.sets.map((setObj, idx) => {
+          const prevObj = exState.previous ? exState.previous[idx] : null;
+          let prevText = '—';
+          if (prevObj) {
+            if (ex.unitType === 'reps') {
+              prevText = `${prevObj.weight}kg × ${prevObj.reps}`;
+            } else if (ex.unitType === 'seconds') {
+              prevText = `${prevObj.reps} sn`;
+            } else {
+              prevText = `${prevObj.reps} dk`;
+            }
+          }
+
+          return `
+            <div class="grid ${showWeightColumn ? 'grid-cols-[34px_64px_1fr_76px_46px]' : 'grid-cols-[38px_74px_1fr_48px]'} items-center gap-1.5 py-2 px-2 rounded-xl transition ${
+              setObj.completed ? 'bg-emerald-500/15 border border-emerald-500/30' : 'bg-gray-900/90 border border-gray-800/90'
+            }">
+              <!-- Set Number -->
+              <div class="text-center font-extrabold text-xs ${setObj.completed ? 'text-emerald-400' : 'text-gray-400'}">
+                ${idx + 1}
+              </div>
+
+              <!-- Previous Session Baseline -->
+              <div class="text-center text-[11px] font-medium text-gray-400 truncate" title="Önceki antrenman">
+                ${prevText}
+              </div>
+
+              <!-- Weight Stepper Input (Only for weighted/rep exercises) -->
+              ${showWeightColumn ? `
+                <div class="flex items-center justify-center bg-gray-950 border border-gray-700/80 rounded-lg overflow-hidden h-10">
+                  <button type="button" onclick="adjustWeight('${ex.id}', ${idx}, -2.5)" class="w-7 h-full text-gray-400 hover:text-white hover:bg-gray-800 active:bg-gray-700 font-bold text-sm flex items-center justify-center shrink-0" aria-label="Ağırlık azalt">−</button>
+                  <input type="number" step="0.5" min="0" value="${setObj.weight}"
+                    onchange="updateSetInput('${ex.id}', ${idx}, 'weight', this.value)"
+                    onfocus="this.select()"
+                    class="w-full min-w-0 bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-white focus:outline-none" />
+                  <button type="button" onclick="adjustWeight('${ex.id}', ${idx}, 2.5)" class="w-7 h-full text-gray-400 hover:text-white hover:bg-gray-800 active:bg-gray-700 font-bold text-sm flex items-center justify-center shrink-0" aria-label="Ağırlık artır">+</button>
+                </div>
+              ` : ''}
+
+              <!-- Reps / Duration Input -->
+              <div class="flex items-center justify-center bg-gray-950 border border-gray-700/80 rounded-lg h-10 px-1">
+                <input type="number" min="0" value="${setObj.reps}"
+                  onchange="updateSetInput('${ex.id}', ${idx}, 'reps', this.value)"
+                  onfocus="this.select()"
+                  class="w-full bg-transparent text-center font-mono text-xs sm:text-sm font-bold text-white focus:outline-none" />
+              </div>
+
+              <!-- Large Touch-Friendly Completion Checkbox -->
+              <button type="button" onclick="toggleSetComplete('${ex.id}', ${idx})"
+                aria-label="Set ${idx + 1} tamamlandı"
+                class="w-11 h-10 mx-auto rounded-xl font-extrabold text-base flex items-center justify-center transition active:scale-90 ${
+                  setObj.completed
+                    ? 'bg-emerald-500 text-gray-950 shadow-md shadow-emerald-500/30'
+                    : 'bg-gray-800 hover:bg-gray-700 text-gray-400 border border-gray-700'
+                }">
+                ✓
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="p-4 space-y-3">
+            <!-- Card Header -->
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <span class="w-7 h-7 rounded-xl ${allSetsCompleted ? 'bg-emerald-500 text-gray-950' : ex.isArmPriority ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' : 'bg-gray-800 text-emerald-400 border border-gray-700'} font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  ${ex.num}
+                </span>
+                <div class="min-w-0">
+                  <h3 class="text-sm sm:text-base font-extrabold text-white leading-snug">${ex.name}</h3>
+                  <p class="text-[11px] text-gray-400 font-medium">${ex.subName}</p>
+                </div>
+              </div>
+
+              <!-- Prominent Embedded Video Modal Button -->
+              <button type="button" onclick="openVideoModal('${ex.id}')"
+                class="px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-95 border border-emerald-500/40 text-xs font-extrabold text-emerald-300 flex items-center gap-1.5 shrink-0 transition shadow-sm"
+                title="Hareketin videosunu ve adım adım anlatımını aç">
+                <span class="text-[11px]">▶</span>
+                <span>Nasıl Yapılır?</span>
+              </button>
+            </div>
+
+            <!-- Badges: Equipment, Muscles, Arm Priority, Target, Rest -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 text-[11px] font-medium text-gray-300">
+                <span class="text-emerald-400 font-bold">Alet:</span> ${ex.equipment}
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-900 border border-gray-800 text-[11px] font-medium text-gray-300">
+                <span class="text-blue-400 font-bold">Kaslar:</span> ${ex.muscles}
+              </span>
+              ${ex.isArmPriority ? `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 text-[11px] font-extrabold text-amber-300">
+                  💪 KOL ÖNCELİĞİ
+                </span>
+              ` : ''}
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/25 text-[11px] font-bold text-emerald-300">
+                🎯 ${ex.repTargetText}
+              </span>
+              ${ex.restSeconds > 0 ? `
+                <button type="button" onclick="startRestTimer(${ex.restSeconds})"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-800/90 hover:bg-gray-700 active:scale-95 border border-gray-700 text-[11px] font-bold text-gray-200 transition"
+                  title="Dinlenme sayacını başlat">
+                  ⏱ ${ex.restSeconds} sn
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Smart Double-Progression Badge -->
+            ${reachedTopTarget ? `
+              <div class="p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-2">
+                <span class="text-base">🎉</span>
+                <span>Hedef tekrara ulaştın! Bir sonraki antrenmanda ağırlığı 1 kademe artır.</span>
+              </div>
+            ` : ''}
+
+            <!-- Interactive Set Table -->
+            <div class="space-y-1.5 pt-1">
+              <!-- Table Column Headers -->
+              <div class="grid ${showWeightColumn ? 'grid-cols-[34px_64px_1fr_76px_46px]' : 'grid-cols-[38px_74px_1fr_48px]'} gap-1.5 px-2 text-[10px] font-bold uppercase tracking-wider text-gray-400 text-center">
+                <span>Set</span>
+                <span>Önceki</span>
+                ${showWeightColumn ? '<span>Ağırlık (kg)</span>' : ''}
+                <span>${unitHeader}</span>
+                <span>Durum</span>
+              </div>
+
+              <!-- Set Rows -->
+              ${setsHTML}
+            </div>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgressHeader();
+    }
+
+    function updateProgressHeader() {
+      const dayKey = appState.activeDay;
+      const dayConfig = PROGRAM_DATA[dayKey];
+      const dayState = appState.days[dayKey];
+
+      let totalSets = 0;
+      let completedSets = 0;
+
+      dayConfig.exercises.forEach(ex => {
+        const sets = dayState.exercises[ex.id].sets;
+        totalSets += sets.length;
+        completedSets += sets.filter(s => s.completed).length;
+      });
+
+      const pct = totalSets > 0 ? Math.round((completedSets / totalSets) * 100) : 0;
+      document.getElementById('setProgressText').textContent = `${completedSets} / ${totalSets} Set Tamamlandı`;
+      document.getElementById('setPercentText').textContent = `%${pct}`;
+      document.getElementById('setProgressBar').style.width = `${pct}%`;
+    }
+
+    // =========================================================================
+    // 6. SET & CHECKBOX EVENT HANDLERS
+    // =========================================================================
+    function toggleAccordion(bodyId, chevronId) {
+      const body = document.getElementById(bodyId);
+      const chev = document.getElementById(chevronId);
+      if (!body) return;
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        if (chev) chev.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        if (chev) chev.classList.remove('rotate-180');
+      }
+    }
+
+    function toggleWarmup(idx) {
+      const dayKey = appState.activeDay;
+      appState.days[dayKey].warmup[idx] = !appState.days[dayKey].warmup[idx];
+      ensureSessionTimerStarted();
+      saveState();
+      const done = appState.days[dayKey].warmup.filter(Boolean).length + (appState.days[dayKey].cooldown ? 1 : 0);
+      document.getElementById('warmupBadge').textContent = `${done}/4`;
+    }
+
+    function toggleCooldown() {
+      const dayKey = appState.activeDay;
+      appState.days[dayKey].cooldown = !appState.days[dayKey].cooldown;
+      saveState();
+      const done = appState.days[dayKey].warmup.filter(Boolean).length + (appState.days[dayKey].cooldown ? 1 : 0);
+      document.getElementById('warmupBadge').textContent = `${done}/4`;
+    }
+
+    function adjustWeight(exId, setIdx, delta) {
+      const dayKey = appState.activeDay;
+      const setObj = appState.days[dayKey].exercises[exId].sets[setIdx];
+      const current = parseFloat(setObj.weight) || 0;
+      const next = Math.max(0, Math.round((current + delta) * 10) / 10);
+      setObj.weight = next;
+      saveState();
+      renderApp();
+    }
+
+    function updateSetInput(exId, setIdx, field, rawValue) {
+      const dayKey = appState.activeDay;
+      const setObj = appState.days[dayKey].exercises[exId].sets[setIdx];
+      const val = Math.max(0, parseFloat(rawValue) || 0);
+      setObj[field] = val;
+      saveState();
+      renderApp();
+    }
+
+    function toggleSetComplete(exId, setIdx) {
+      const dayKey = appState.activeDay;
+      const dayConfig = PROGRAM_DATA[dayKey];
+      const exConfig = dayConfig.exercises.find(e => e.id === exId);
+      const setObj = appState.days[dayKey].exercises[exId].sets[setIdx];
+
+      setObj.completed = !setObj.completed;
+      ensureSessionTimerStarted();
+      saveState();
+      renderApp();
+
+      // Auto-start recommended rest timer when a set is checked complete
+      if (setObj.completed && exConfig && exConfig.restSeconds > 0) {
+        startRestTimer(exConfig.restSeconds);
+        showToast(`Set ${setIdx + 1} tamamlandı! ${exConfig.restSeconds} sn dinlenme başladı.`);
+      }
+    }
+
+    // =========================================================================
+    // 7. WORKOUT COMPLETION, RESET & MODALS
+    // =========================================================================
+    function finishWorkout() {
+      const dayKey = appState.activeDay;
+      const dayConfig = PROGRAM_DATA[dayKey];
+      const dayState = appState.days[dayKey];
+
+      let completedSets = 0;
+      let totalVolumeKg = 0;
+
+      // Önce say: hiç set yoksa hiçbir veriye dokunmadan çık
+      dayConfig.exercises.forEach(ex => {
+        dayState.exercises[ex.id].sets.forEach(s => {
+          if (!s.completed) return;
+          completedSets++;
+          if (ex.unitType === 'reps') {
+            totalVolumeKg += (Number(s.weight) || 0) * (Number(s.reps) || 0);
+          }
+        });
+      });
+
+      if (completedSets === 0) {
+        showToast('Önce en az 1 set tamamlamalısın!');
+        return;
+      }
+
+      dayConfig.exercises.forEach(ex => {
+        const exState = dayState.exercises[ex.id];
+        exState.sets.forEach((s, idx) => {
+          // Sadece gerçekten yapılan setler "Önceki" referansı olur
+          if (s.completed) {
+            exState.previous[idx] = { weight: Number(s.weight) || 0, reps: Number(s.reps) || 0 };
+          }
+          s.completed = false;
+        });
+      });
+
+      // Reset warmup/cooldown checkboxes
+      dayState.warmup = [false, false, false];
+      dayState.cooldown = false;
+
+      // Increment workout counter
+      appState.completedWorkoutsCount += 1;
+      saveState();
+
+      // Populate Summary Modal
+      document.getElementById('summaryDayName').textContent = dayConfig.fullTitle;
+      document.getElementById('summarySets').textContent = completedSets;
+      document.getElementById('summaryVolume').textContent = `${Math.round(totalVolumeKg).toLocaleString('tr-TR')} kg`;
+      document.getElementById('summaryDuration').textContent = formatMMSS(sessionSeconds);
+
+      // Stop timers
+      if (sessionRunning) toggleSessionTimer();
+      sessionSeconds = 0;
+      updateSessionTimerUI();
+      resetRestTimer();
+
+      renderApp();
+      openModal('summaryModal');
+    }
+
+    function confirmResetChecks() {
+      openModal('resetModal');
+    }
+
+    function executeResetChecks() {
+      const dayKey = appState.activeDay;
+      const dayState = appState.days[dayKey];
+
+      dayState.warmup = [false, false, false];
+      dayState.cooldown = false;
+      Object.keys(dayState.exercises).forEach(exId => {
+        dayState.exercises[exId].sets.forEach(s => {
+          s.completed = false;
+        });
+      });
+
+      saveState();
+      renderApp();
+      closeModal('resetModal');
+      showToast('Tamamlandı işaretleri sıfırlandı.');
+    }
+
+    function openGuideModal() {
+      openModal('guideModal');
+    }
+
+    function openVideoModal(exId) {
+      const dayKey = appState.activeDay;
+      const ex = PROGRAM_DATA[dayKey].exercises.find(e => e.id === exId);
+      if (!ex) return;
+
+      document.getElementById('videoModalEquip').textContent = ex.equipment;
+      document.getElementById('videoModalTitle').textContent = `${ex.num}. ${ex.name}`;
+      document.getElementById('videoModalMuscles').textContent = `Hedef Kaslar: ${ex.muscles}${ex.isArmPriority ? ' • KOL ÖNCELİĞİ' : ''}`;
+
+      // Set YouTube embed src and fallback external link
+      const iframe = document.getElementById('youtubeIframe');
+      const isLocalFile = location.protocol === 'file:' || location.protocol === 'content:';
+      document.getElementById('localVideoNotice').classList.toggle('hidden', !isLocalFile);
+      iframe.classList.toggle('hidden', isLocalFile);
+      iframe.src = isLocalFile ? '' : `https://www.youtube-nocookie.com/embed/${ex.videoId}?rel=0&playsinline=1`;
+      document.getElementById('youtubeExternalLink').href = `https://www.youtube.com/watch?v=${ex.videoId}`;
+
+      // Render numbered step-by-step instructions
+      const stepsEl = document.getElementById('videoModalSteps');
+      stepsEl.innerHTML = ex.cues.map((step, idx) => `
+        <li class="flex items-start gap-2.5 bg-gray-900/90 border border-gray-800 rounded-xl p-2.5">
+          <span class="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span>${step}</span>
+        </li>
+      `).join('');
+
+      document.getElementById('videoModalTip').textContent = ex.tip || 'Hareketi kontrollü tempoda uygulayın: 1–2 sn kaldır, 1 sn sık, 2–3 sn indir.';
+
+      openModal('videoModal');
+    }
+
+    function closeVideoModal() {
+      // Clear iframe src so video/audio stops immediately
+      const iframe = document.getElementById('youtubeIframe');
+      if (iframe) iframe.src = '';
+      closeModal('videoModal');
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 8. INITIALIZE ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSessionTimerUI();
+      updateRestTimerUI();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
